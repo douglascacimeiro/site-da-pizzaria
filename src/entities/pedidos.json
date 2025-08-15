@@ -1,0 +1,76 @@
+
+{
+  "name": "pedidos",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["numeroPedido", "cliente", "itens", "total", "status", "criadoEm"],
+        "properties": {
+          "numeroPedido": {
+            "bsonType": "string",
+            "description": "Número único do pedido"
+          },
+          "cliente": {
+            "bsonType": "object",
+            "required": ["nome", "telefone", "endereco"],
+            "properties": {
+              "nome": {
+                "bsonType": "string"
+              },
+              "telefone": {
+                "bsonType": "string"
+              },
+              "endereco": {
+                "bsonType": "string"
+              },
+              "observacoes": {
+                "bsonType": "string"
+              }
+            }
+          },
+          "itens": {
+            "bsonType": "array",
+            "description": "Lista de itens do pedido"
+          },
+          "total": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Valor total do pedido"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": ["pendente", "preparando", "saiu_entrega", "entregue", "cancelado"],
+            "description": "Status do pedido"
+          },
+          "formaPagamento": {
+            "bsonType": "string",
+            "enum": ["dinheiro", "cartao", "pix"],
+            "description": "Forma de pagamento"
+          },
+          "tempoEstimado": {
+            "bsonType": "int",
+            "description": "Tempo estimado de entrega em minutos"
+          },
+          "criador": {
+            "bsonType": "string",
+            "description": "Criador do pedido"
+          },
+          "criadoEm": {
+            "bsonType": "string",
+            "description": "ISO 8601 datetime string (UTC): YYYY-MM-DDTHH:mm:ss.sssZ",
+            "title": "datetime"
+          },
+          "atualizadoEm": {
+            "bsonType": "string",
+            "description": "ISO 8601 datetime string (UTC): YYYY-MM-DDTHH:mm:ss.sssZ",
+            "title": "datetime"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzaria Bella Vista - Delivery</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="https://images.pexels.com/photos/315755/pexels-photo-315755.jpeg?w=32" type="image/jpeg">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="https://images.pexels.com/photos/315755/pexels-photo-315755.jpeg?w=50" alt="Pizza Logo">
+                <h1>Bella Vista</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#home" class="nav-link active">Início</a></li>
+                    <li><a href="#cardapio" class="nav-link">Cardápio</a></li>
+                    <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon">
+                <span class="cart-count">0</span>
+                <img src="https://images.pexels.com/photos/264636/pexels-photo-264636.jpeg?w=30" alt="Carrinho">
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>As Melhores Pizzas da Cidade</h1>
+            <p>Delivery rápido e sabor incomparável direto na sua casa!</p>
+            <button class="cta-button" onclick="scrollToSection('cardapio')">Ver Cardápio</button>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.pexels.com/photos/2147491/pexels-photo-2147491.jpeg?w=600" alt="Pizza Deliciosa">
+        </div>
+    </section>
+
+    <!-- Cardápio Section -->
+    <section id="cardapio" class="menu">
+        <div class="container">
+            <h2>Nosso Cardápio</h2>
+            
+            <!-- Categorias -->
+            <div class="category-tabs">
+                <button class="tab-button active" onclick="showCategory('pizzas')">Pizzas</button>
+                <button class="tab-button" onclick="showCategory('bebidas')">Bebidas</button>
+                <button class="tab-button" onclick="showCategory('sobremesas')">Sobremesas</button>
+            </div>
+
+            <!-- Pizzas -->
+            <div id="pizzas" class="category-content active">
+                <div class="menu-grid">
+                    <div class="menu-item" data-item="margherita">
+                        <img src="https://images.pexels.com/photos/2147491/pexels-photo-2147491.jpeg?w=300" alt="Pizza Margherita">
+                        <h3>Pizza Margherita</h3>
+                        <p>Molho de tomate, mussarela, manjericão fresco</p>
+                        <span class="price">R$ 35,90</span>
+                        <button class="add-to-cart" onclick="addToCart('margherita', 'Pizza Margherita', 35.90)">Adicionar</button>
+                    </div>
+                    
+                    <div class="menu-item" data-item="pepperoni">
+                        <img src="https://images.pexels.com/photos/3915906/pexels-photo-3915906.jpeg?w=300" alt="Pizza Pepperoni">
+                        <h3>Pizza Pepperoni</h3>
+                        <p>Molho de tomate, mussarela, pepperoni</p>
+                        <span class="price">R$ 42,90</span>
+                        <button class="add-to-cart" onclick="addToCart('pepperoni', 'Pizza Pepperoni', 42.90)">Adicionar</button>
+                    </div>
+                    
+                    <div class="menu-item" data-item="calabresa">
+                        <img src="https://images.pexels.com/photos/4394612/pexels-photo-4394612.jpeg?w=300" alt="Pizza Calabresa">
+                        <h3>Pizza Calabresa</h3>
+                        <p>Molho de tomate, mussarela, calabresa, cebola</p>
+                        <span class="price">R$ 39,90</span>
+                        <button class="add-to-cart" onclick="addToCart('calabresa', 'Pizza Calabresa', 39.90)">Adicionar</button>
+                    </div>
+                    
+                    <div class="menu-item" data-item="portuguesa">
+                        <img src="https://images.pexels.com/photos/2741461/pexels-photo-2741461.jpeg?w=300" alt="Pizza Portuguesa">
+                        <h3>Pizza Portuguesa</h3>
+                        <p>Presunto, ovos, ervilha, cebola, azeitona</p>
+                        <span class="price">R$ 45,90</span>
+                        <button class="add-to-cart" onclick="addToCart('portuguesa', 'Pizza Portuguesa', 45.90)">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bebidas -->
+            <div id="bebidas" class="category-content">
+                <div class="menu-grid">
+                    <div class="menu-item" data-item="coca-cola">
+                        <img src="https://images.pexels.com/photos/50593/coca-cola-cold-drink-soft-drink-coke-50593.jpeg?w=300" alt="Coca-Cola">
+                        <h3>Coca-Cola 2L</h3>
+                        <p>Refrigerante gelado</p>
+                        <span class="price">R$ 8,90</span>
+                        <button class="add-to-cart" onclick="addToCart('coca-cola', 'Coca-Cola 2L', 8.90)">Adicionar</button>
+                    </div>
+                    
+                    <div class="menu-item" data-item="guarana">
+                        <img src="https://images.pexels.com/photos/1571458/pexels-photo-1571458.jpeg?w=300" alt="Guaraná">
+                        <h3>Guaraná 2L</h3>
+                        <p>Refrigerante de guaraná gelado</p>
+                        <span class="price">R$ 7,90</span>
+                        <button class="add-to-cart" onclick="addToCart('guarana', 'Guaraná 2L', 7.90)">Adicionar</button>
+                    </div>
+                    
+                    <div class="menu-item" data-item="suco-laranja">
+                        <img src="https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg?w=300" alt="Suco de Laranja">
+                        <h3>Suco de Laranja</h3>
+                        <p>Suco natural de laranja 500ml</p>
+                        <span class="price">R$ 6,90</span>
+                        <button class="add-to-cart" onclick="addToCart('suco-laranja', 'Suco de Laranja', 6.90)">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sobremesas -->
+            <div id="sobremesas" class="category-content">
+                <div class="menu-grid">
+                    <div class="menu-item" data-item="pudim">
+                        <img src="https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?w=300" alt="Pudim">
+                        <h3>Pudim de Leite</h3>
+                        <p>Pudim cremoso com calda de caramelo</p>
+                        <span class="price">R$ 12,90</span>
+                        <button class="add-to-cart" onclick="addToCart('pudim', 'Pudim de Leite', 12.90)">Adicionar</button>
+                    </div>
+                    
+                    <div class="menu-item" data-item="brownie">
+                        <img src="https://images.pexels.com/photos/887853/pexels-photo-887853.jpeg?w=300" alt="Brownie">
+                        <h3>Brownie de Chocolate</h3>
+                        <p>Brownie com sorvete de baunilha</p>
+                        <span class="price">R$ 15,90</span>
+                        <button class="add-to-cart" onclick="addToCart('brownie', 'Brownie de Chocolate', 15.90)">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Section -->
+    <section id="sobre" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Sobre a Pizzaria Bella Vista</h2>
+                    <p>Há mais de 15 anos servindo as melhores pizzas da cidade com ingredientes frescos e receitas tradicionais. Nossa paixão é levar sabor e qualidade diretamente à sua mesa.</p>
+                    <p>Trabalhamos apenas com ingredientes selecionados e massa fresca preparada diariamente. Nosso delivery é rápido e garantimos que sua pizza chegue quentinha!</p>
+                    <div class="features">
+                        <div class="feature">
+                            <h4>🍕 Receitas Tradicionais</h4>
+                            <p>Pizzas feitas com receitas familiares</p>
+                        </div>
+                        <div class="feature">
+                            <h4>🚚 Delivery Rápido</h4>
+                            <p>Entrega em até 30 minutos</p>
+                        </div>
+                        <div class="feature">
+                            <h4>🌟 Ingredientes Frescos</h4>
+                            <p>Sempre os melhores ingredientes</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.pexels.com/photos/1566837/pexels-photo-1566837.jpeg?w=500" alt="Pizzaiolo preparando pizza">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato Section -->
+    <section id="contato" class="contact">
+        <div class="container">
+            <h2>Entre em Contato</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Informações de Contato</h3>
+                    <div class="contact-item">
+                        <strong>📞 Telefone:</strong>
+                        <p>(11) 99999-9999</p>
+                    </div>
+                    <div class="contact-item">
+                        <strong>📍 Endereço:</strong>
+                        <p>Rua das Pizzas, 123 - Centro<br>São Paulo - SP</p>
+                    </div>
+                    <div class="contact-item">
+                        <strong>⏰ Horário de Funcionamento:</strong>
+                        <p>Segunda a Domingo<br>18:00 às 23:30</p>
+                    </div>
+                    <div class="contact-item">
+                        <strong>📱 Instagram:</strong>
+                        <p><a href="https://www.instagram.com/eae_d0uglao/profilecard/?igsh=MWplcWR3bndpaGsweg==" target="_blank" class="instagram-link">@eae_d0uglao</a></p>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Faça seu Pedido</h3>
+                    <form id="orderForm">
+                        <input type="text" placeholder="Seu Nome" required>
+                        <input type="tel" placeholder="Telefone" required>
+                        <input type="text" placeholder="Endereço Completo" required>
+                        <textarea placeholder="Observações do pedido" rows="4"></textarea>
+                        <button type="submit">Finalizar Pedido</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carrinho Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Seu Carrinho</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <strong>Total: R$ <span id="cartTotal">0,00</span></strong>
+            </div>
+            <button class="checkout-btn" onclick="showCheckout()">Finalizar Pedido</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Pizzaria Bella Vista. Todos os direitos reservados.</p>
+            <div class="social-links">
+                <a href="https://www.instagram.com/eae_d0uglao/profilecard/?igsh=MWplcWR3bndpaGsweg==" target="_blank">Instagram</a>
+                <a href="#contato">Contato</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

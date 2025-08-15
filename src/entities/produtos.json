@@ -1,0 +1,75 @@
+
+{
+  "name": "produtos",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["nome", "categoria", "preco", "disponivel", "criadoEm"],
+        "properties": {
+          "nome": {
+            "bsonType": "string",
+            "description": "Nome do produto"
+          },
+          "descricao": {
+            "bsonType": "string",
+            "description": "Descrição do produto"
+          },
+          "preco": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Preço do produto"
+          },
+          "categoria": {
+            "bsonType": "string",
+            "enum": ["pizza", "bebida", "sobremesa"],
+            "description": "Categoria do produto"
+          },
+          "tamanho": {
+            "bsonType": "string",
+            "enum": ["pequena", "media", "grande", "300ml", "500ml", "2l"],
+            "description": "Tamanho do produto"
+          },
+          "ingredientes": {
+            "bsonType": "array",
+            "description": "Lista de ingredientes"
+          },
+          "imagem": {
+            "bsonType": "string",
+            "description": "URL da imagem do produto"
+          },
+          "disponivel": {
+            "bsonType": "bool",
+            "description": "Se o produto está disponível"
+          },
+          "promocao": {
+            "bsonType": "bool",
+            "description": "Se o produto está em promoção"
+          },
+          "precoOriginal": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Preço original antes da promoção"
+          },
+          "criador": {
+            "bsonType": "string",
+            "description": "Criador do produto"
+          },
+          "criadoEm": {
+            "bsonType": "string",
+            "description": "ISO 8601 datetime string (UTC): YYYY-MM-DDTHH:mm:ss.sssZ",
+            "title": "datetime"
+          },
+          "atualizadoEm": {
+            "bsonType": "string",
+            "description": "ISO 8601 datetime string (UTC): YYYY-MM-DDTHH:mm:ss.sssZ",
+            "title": "datetime"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}
